@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>La Plaza de las Velitas · Colombia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{color-scheme:dark;--ink:#fff2dc;--muted:#b5b0af;--gold:#efba71;--line:#f4d8ab26;--night:#070b14}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ffd496;outline-offset:4px}
+button:disabled{cursor:default;opacity:.4}
+.wrap{width:min(100% - 32px,1280px);margin:auto}
+.bar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.brand,.bar-right,.legend,.actions{display:flex;align-items:center;gap:12px}
+.brand span:last-child{font:600 17px/1.15 "Playfair Display",Georgia,serif}
+.mark,.icon-button{display:grid;place-items:center;width:39px;height:39px;border:1px solid var(--line);border-radius:50%;color:var(--gold);background:#171720;flex:none}
+.mark svg,.icon-button svg,.primary svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.glass{background:#141622e8;border:1px solid var(--line);backdrop-filter:blur(12px)}
+.count{border-radius:999px;padding:7px 10px;color:#e7d8c6;font-size:11px;white-space:nowrap}
+.dot{display:inline-block;width:6px;height:6px;background:#ffc678;box-shadow:0 0 11px #ffa84b;border-radius:50%;margin-right:6px;vertical-align:2px}
+.intro{text-align:center;padding:39px 0 27px}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;margin:0}
+h1{font-size:clamp(38px,7vw,86px);line-height:1.03;letter-spacing:-.055em;margin:12px 0}
+h1 em{color:#f4bd78;font-weight:500}
+.intro p{color:var(--muted);margin:13px auto 0;max-width:43ch;font-size:clamp(13px,2vw,16px)}
+.scene{position:relative;isolation:isolate;height:clamp(400px,51vw,570px);overflow:hidden;border:1px solid #b2966c4a;border-radius:23px;background:linear-gradient(#070b18,#14213b 74%,#242138);--warm:.22}
+.sky,.ground,.warmth,.architecture,.garlands,.lights{position:absolute;inset:0}
+.sky{overflow:hidden;pointer-events:none}
+.stars{position:absolute;inset:0 0 30%}
+.star{position:absolute;width:var(--s);height:var(--s);border-radius:100%;background:#f5dfbc;opacity:var(--o)}
+.moon{position:absolute;width:44px;aspect-ratio:1;right:21%;top:13%;border-radius:50%;background:radial-gradient(at 38% 30%,#fff2d6,#ddba83);box-shadow:0 0 42px #ffc48044;opacity:.8}
+.architecture{bottom:35%;top:auto;height:72%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;pointer-events:none}
+.building{position:relative;flex:1 0 15%;height:var(--h);background:linear-gradient(112deg,#0c101e,var(--wall) 65%,#0d101d);border:1px solid #b6976528;box-shadow:inset 0 7px #06081255,inset 0 -19px #080a15a6}
+.building::before{content:"";position:absolute;left:-5%;width:110%;height:13px;bottom:100%;background:#0a0c17;clip-path:polygon(7% 0,92% 0,100% 100%,0 100%)}
+.building::after{content:"";position:absolute;inset:43% 0 auto;height:5px;background:#090b14;box-shadow:0 4px #a9704c30}
+.building.church{flex-basis:17%;background:linear-gradient(90deg,#1b1722,#302333,#151521);height:59%}
+.church::before{height:49%;width:50%;left:25%;clip-path:polygon(50% 0,57% 13%,56% 22%,75% 37%,88% 65%,88% 100%,12% 100%,12% 65%,25% 37%,44% 22%,43% 13%);background:linear-gradient(90deg,#121320,#272032,#121320)}
+.windows{position:absolute;inset:18% 12% 8%;display:grid;grid-template-columns:repeat(2,1fr);gap:19% 23%;justify-items:center}
+.window{width:70%;max-width:32px;border-radius:50% 50% 2px 2px;background:linear-gradient(90deg,transparent 46%,#281a21 47% 54%,transparent 55%),linear-gradient(#f0a44d9c,#94502633);border:3px solid #110e19;box-shadow:0 0 17px #e9963830}
+.window:nth-child(3n){opacity:.34}
+.church .windows{grid-template-columns:1fr}
+.church .window{max-width:45px}
+.ground{top:64%;background:radial-gradient(ellipse at 50% 0,#553448,#161522 68%,#0b0e18);border-top:2px solid #cc96583a;overflow:hidden}
+.ground::before{content:"";position:absolute;inset:-100% -30% -90%;background:repeating-linear-gradient(0deg,transparent 0 23px,#a7866a43 24px 25px),repeating-linear-gradient(90deg,transparent 0 59px,#a7866a33 60px 61px);transform:perspective(200px) rotateX(48deg);transform-origin:center 39%;mask-image:linear-gradient(transparent 28%,black 48%,transparent 84%)}
+.warmth{pointer-events:none;background:radial-gradient(ellipse at 50% 86%,#f49740a8,transparent var(--reach,35%));mix-blend-mode:screen;opacity:var(--warm);transition:opacity 1s}
+.garlands{pointer-events:none}
+.wire{position:absolute;width:60%;height:27%;top:-12%;border-bottom:1px solid #af885d75;border-radius:50%}
+.wire:first-child{left:-6%;transform:rotate(7deg)}
+.wire:last-child{right:-6%;transform:rotate(-7deg)}
+.bulb{position:absolute;width:5px;height:7px;background:#ffca83;border-radius:60%;box-shadow:0 0 8px 2px #f4a64f,0 0 24px 4px #cd6b3b80}
+.scene-label{position:absolute;z-index:1200;top:13px;left:13px;border-radius:999px;padding:6px 10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#e9c99f;pointer-events:none}
+.light{position:absolute;width:44px;height:48px;padding:0;border:0;background:none;transform:translate(-50%,-100%);color:var(--wax);border-radius:8px;touch-action:manipulation}
+.light:hover,.light[aria-expanded="true"]{filter:brightness(1.27)}
+.light-art{position:absolute;inset:0;display:block;pointer-events:none;transform:scale(var(--size));transform-origin:50% 100%}
+.new .light-art{animation:ignite .85s both}
+.halo,.flame,.wax,.lantern{position:absolute;left:50%}
+.halo{bottom:0;width:91px;height:74px;transform:translateX(-50%);background:radial-gradient(ellipse,#ffae4666,transparent 67%);mix-blend-mode:screen}
+.wax{width:12px;height:25px;bottom:3px;transform:translateX(-50%);background:linear-gradient(90deg,#23152170,transparent 45%,#fff2c460),currentColor;border-radius:3px 3px 2px 2px;box-shadow:0 4px 7px #070812,inset 0 3px #fff4c97a}
+.flame{bottom:29px;width:9px;height:17px;margin-left:-4.5px;border-radius:85% 30% 68% 45%;background:radial-gradient(ellipse at 51% 72%,#fffdf0 8%,#ffe49e 38%,#ff9a2f 67%,#e75118 90%);box-shadow:0 0 11px 3px #ffad4a95;transform-origin:50% 100%;animation:flicker var(--tempo) ease-in-out var(--delay) infinite alternate}
+.lantern{width:35px;height:38px;bottom:1px;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 0 7px #ff9329aa)}
+.light[data-kind="farol"] .flame{bottom:13px;opacity:.85}
+@keyframes flicker{0%{transform:rotate(-8deg) scale(.93,1.06)}37%{transform:rotate(4deg) scale(1.02,.91)}62%{transform:rotate(-3deg) scale(.9,1.08)}100%{transform:rotate(10deg) scale(1.04,.97)}}
+@keyframes ignite{from{opacity:0;transform:scale(calc(var(--size) * .72))}to{opacity:1;transform:scale(var(--size))}}
+.scene-bottom{position:absolute;z-index:1200;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 15px;gap:10px;background:linear-gradient(transparent,#080a15e0);pointer-events:none}
+.scene-bottom span{font-size:10px;color:#e6cdb3}
+.card{position:absolute;z-index:1300;width:min(245px,calc(100% - 20px));padding:14px;border-radius:13px;box-shadow:0 10px 35px #0009}
+.card[hidden],.share[hidden]{display:none}
+.card h2{font-size:21px;padding-right:24px;overflow-wrap:anywhere}
+.card p{margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.card time,.hint,.footer{color:var(--muted);font-size:11px}
+.close{position:absolute;right:9px;top:8px;border:0;background:transparent;color:var(--ink);font-size:22px;line-height:1;padding:4px}
+.share{display:block;margin-top:10px;color:#ffcf98;background:#342639;border:1px solid var(--line);border-radius:8px;padding:7px 10px;text-align:left}
+.under{display:flex;align-items:center;min-height:80px;padding:17px 0 24px}
+.legend{gap:15px;color:var(--muted);font-size:11px}
+.legend b{color:#f1b972;margin-right:3px}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #ffcf93;border-radius:999px;color:#271709;background:linear-gradient(135deg,#ffdb9e,#e8a858);padding:12px 17px;font-weight:700;box-shadow:0 5px 24px #e99e4740;white-space:nowrap}
+.primary:hover{background:#ffe0aa}
+.floating{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));right:max(16px,calc((100% - 1280px)/2));z-index:1400}
+.footer{padding:13px 0 75px;border-top:1px solid var(--line);text-align:center}
+dialog{width:min(480px,calc(100% - 28px));max-height:calc(100dvh - 24px);border-radius:20px;color:var(--ink);padding:22px;overscroll-behavior:contain}
+dialog::backdrop{background:#050710b8;backdrop-filter:blur(5px)}
+dialog h2{font-size:32px;padding-right:20px}
+dialog p{margin:5px 0 14px}
+fieldset{border:0;padding:0;margin:0 0 12px;min-width:0}
+legend,.field-title{display:block;font-weight:700;margin-bottom:5px}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+.choice{position:relative;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.choice input{position:absolute;opacity:0}
+.choice span{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;color:#e0d5c8;font-size:12px}
+.choice input:checked+span{border-color:#edb878;background:#533a36;color:#fff0d7}
+.choice input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.swatch{width:9px;height:9px;border-radius:50%;background:var(--swatch)}
+.field{display:block;margin-bottom:10px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);background:#0c101c;color:var(--ink);border-radius:8px;padding:8px 10px}
+.field textarea{resize:vertical;min-height:64px;display:block}
+.field .hint{display:block;text-align:right;margin-top:3px}
+.actions{justify-content:flex-end}
+.toast{position:fixed;bottom:71px;left:50%;transform:translateX(-50%);z-index:1500;border-radius:12px;padding:8px 13px;text-align:center;width:max-content;max-width:calc(100% - 30px)}
+.toast:empty{display:none}
+@media(min-width:700px){.wrap{width:min(100% - 72px,1280px)}.scene-label{top:19px;left:19px}.count{padding:8px 13px;font-size:12px}.under{padding-top:18px}.floating{right:max(36px,calc((100% - 1280px)/2))}}
+@media(max-width:520px){.brand{gap:6px}.brand span:last-child{max-width:85px;font-size:14px}.bar-right{gap:6px}.mark,.icon-button{width:32px;height:32px}.intro{padding-top:34px}.legend{gap:5px;flex-direction:column;align-items:flex-start}.building{flex-basis:22%}.moon{right:15%}.under{padding-bottom:17px}.primary{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.connection,.empty{position:absolute;z-index:1100;padding:6px 10px;border-radius:10px;font-size:11px}.connection{top:13px;right:13px}.empty{top:48%;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}.owner{color:var(--gold);font-size:10px}.share{text-decoration:none}.light{width:30px;height:34px}.light-art{inset:auto auto 0 50%;width:44px;height:48px;margin-left:-22px}.light.owned .light-art::after{content:"";position:absolute;bottom:-3px;left:18px;width:8px;height:2px;background:#ffdfad;border-radius:50%}.scene[data-ready=true]{cursor:crosshair}</style>
+</head>
+<body>
+<header class="wrap bar">
+  <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-4 3-6 0 3 1 3 2 3 1-2 1-5 0-7Z"/></svg></span><span>La Plaza de las Velitas</span></div>
+  <div class="bar-right">
+    <div class="glass count" role="status"><span class="dot"></span><span id="count">— luces encendidas</span></div>
+    <button class="icon-button" id="sound" type="button" aria-label="Sonido ambiental" aria-pressed="false" title="Sonido ambiental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sound-waves" d="m17 10 4 4m0-4-4 4"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro mx-auto sm:max-w-3xl">
+    <div class="eyebrow">7 y 8 de diciembre · Colombia</div>
+    <h1>Una luz, <em>un deseo.</em></h1>
+    <p>Enciende una velita por alguien que amas, por lo que agradeces o por eso que todavía esperas.</p>
+  </section>
+  <section id="scene" class="scene" aria-label="Plaza de las Velitas">
+    <div class="sky" aria-hidden="true"><div id="stars" class="stars"></div><div class="moon"></div></div>
+    <div id="architecture" class="architecture" aria-hidden="true"></div>
+    <div class="ground" aria-hidden="true"></div><div class="warmth" aria-hidden="true"></div>
+    <div class="garlands" aria-hidden="true"><div class="wire"></div><div class="wire"></div></div>
+    <span class="glass scene-label">✦ &nbsp; La plaza</span>
+    <div class="connection glass"><span id="connection" role="status"></span> <button id="setup-link" class="share" type="button">Conectar Supabase</button></div><div class="empty glass" id="empty" hidden>Enciende la primera luz de la plaza.</div><div id="lights" class="lights"></div>
+    <article class="card glass" id="card" aria-labelledby="card-author" hidden>
+      <button class="close" id="close-card" type="button" aria-label="Cerrar dedicatoria">×</button>
+      <h2 id="card-author"></h2><span class="owner" id="owner" hidden>Tu luz</span><p id="card-wish"></p><time id="card-time"></time>
+      <a class="share" id="share" target="_blank" rel="noopener noreferrer">Compartir por WhatsApp</a>
+    </article>
+    <div class="scene-bottom"><span>Toca una luz para leerla o un espacio libre para elegir su lugar</span></div>
+  </section>
+  <div class="under">
+    <div class="legend"><span><b aria-hidden="true">◈</b> Farol artesanal</span><span><b aria-hidden="true">✦</b> Velita tradicional</span></div>
+    <button class="primary floating" id="open-form" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-4 3-6 0 3 1 3 2 3 1-2 1-5 0-7Z"/></svg>Encender mi velita</button>
+  </div>
+</main>
+<footer class="wrap footer">Una tradición colombiana que nos reúne alrededor de la luz.</footer>
+<dialog id="dialog" class="glass" aria-labelledby="dialog-title">
+  <button class="close" id="close-form" type="button" aria-label="Cerrar formulario">×</button>
+  <h2 id="dialog-title">Enciende tu luz</h2>
+  <p class="hint" id="placement"></p>
+  <form id="form">
+    <fieldset><legend>Tipo de luz</legend><div class="options">
+      <label class="choice"><input type="radio" name="kind" value="vela" checked><span>Velita tradicional</span></label>
+      <label class="choice"><input type="radio" name="kind" value="farol"><span>Farol artesanal</span></label>
+    </div></fieldset>
+    <fieldset><legend>Color</legend><div class="options" id="colors"></div><p class="hint" id="meaning"></p></fieldset>
+    <label class="field"><span class="field-title">Nombre o firma <small class="hint">(opcional)</small></span><input name="author" maxlength="40" placeholder="Anónimo" autocomplete="off"></label>
+    <label class="field"><span class="field-title">Deseo, oración o dedicatoria</span><textarea name="wish" maxlength="180" rows="2" required aria-describedby="remaining"></textarea><span class="hint" id="remaining">0 / 180</span></label>
+    <fieldset><legend>Visibilidad</legend><div class="options">
+      <label class="choice"><input type="radio" name="visibility" value="public" checked><span>Público</span></label>
+      <label class="choice"><input type="radio" name="visibility" value="private"><span>Privado</span></label>
+    </div><p class="hint" id="visibility-note"></p></fieldset>
+    <p class="hint" role="status" id="form-status"></p><div class="actions"><button class="primary" type="submit" id="submit-light">Encender mi luz</button></div>
+  </form>
+</dialog>
+<dialog id="setup" class="glass" aria-labelledby="setup-title"><button class="close" id="close-setup" type="button" aria-label="Cerrar configuración">×</button><h2 id="setup-title">Conectar la plaza</h2><p class="hint">Usa la URL del proyecto y su clave pública de Supabase.</p><form id="setup-form"><label class="field"><span class="field-title">URL del proyecto</span><input type="url" name="project" required></label><label class="field"><span class="field-title">Clave pública (publishable o anon)</span><input name="key" required autocomplete="off" spellcheck="false"></label><p class="hint">Comparte la dirección completa que aparece al conectar para invitar a la misma plaza.</p><p id="setup-status" role="status"></p><div class="actions"><button class="primary" type="submit">Conectar</button></div></form></dialog><div id="toast" class="toast glass" role="status"></div>
+<script type="module">
+// Pega la URL y la clave pública de tu proyecto en estas constantes para un despliegue fijo.
+// También puedes configurar la plaza desde el navegador y compartir el enlace resultante.
+const config = new URLSearchParams(location.hash.slice(1));
+const SUPABASE_URL = config.get("supabase_url");
+const SUPABASE_ANON_KEY = config.get("supabase_anon_key");
+const byId = id => document.getElementById(id);
+const scene = byId("scene");
+const lights = byId("lights");
+const card = byId("card");
+const dialog = byId("dialog");
+const form = byId("form");
+const storageKey = "plaza-velitas-identificadores";
+const colors = {
+  blanca: ["Blanca", "#ffeacc", "Paz y armonía"],
+  dorada: ["Dorada", "#ffc35b", "Prosperidad y gratitud"],
+  roja: ["Roja", "#ff7475", "Amor y familia"],
+  azul: ["Azul", "#78b7f6", "Salud y bienestar"],
+  verde: ["Verde", "#8ad6a6", "Esperanza"]
+};
+const dateFormat = new Intl.DateTimeFormat("es-CO", {timeZone:"America/Bogota", dateStyle:"medium", timeStyle:"short"});
+const numberFormat = new Intl.NumberFormat("es-CO");
+const maxVisible = 150;
+const visible = new Map();
+const seen = new Set();
+const pending = new Set();
+let owned = loadOwners();
+let client, selected, hideTimer, toastTimer, position, attempt, duringSync, syncTimer;
+let total = null;
+let pinned = false;
+let saving = false;
+let subscribed = false;
+let syncAgain = false;
+
+// El almacenamiento local solo contiene un arreglo de UUID de las luces propias.
+function loadOwners() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(storageKey));
+    return new Set(Array.isArray(ids) ? ids.filter(id => typeof id === "string") : []);
+  } catch { return new Set(); }
+}
+function markOwner(id) {
+  owned.add(id);
+  visible.get(id)?.button.classList.add("owned");
+  try { localStorage.setItem(storageKey,JSON.stringify([...new Set([...loadOwners(),...owned])])); }
+  catch { /* La insignia sigue disponible durante esta visita. */ }
+}
+function updateCount() {
+  byId("count").textContent = total === null ? "— luces encendidas" :
+    numberFormat.format(total) + (total === 1 ? " luz encendida" : " luces encendidas");
+  const intensity = visible.size/maxVisible;
+  scene.style.setProperty("--warm", .15 + .75*intensity);
+  scene.style.setProperty("--reach", (33 + 53*intensity) + "%");
+  byId("empty").hidden = total !== 0;
+}
+function showToast(message) {
+  clearTimeout(toastTimer);
+  byId("toast").textContent = message;
+  toastTimer = setTimeout(() => { byId("toast").textContent = ""; }, 4400);
+}
+
+let randomState = 521;
+function sceneRandom() {
+  randomState = (Math.imul(1664525,randomState) + 1013904223) >>> 0;
+  return randomState / 4294967296;
+}
+for (let i=0; i<115; i++) {
+  const star = document.createElement("i");
+  star.className = "star";
+  star.style.cssText = `left:${sceneRandom()*100}%;top:${sceneRandom()*100}%;--s:${1+sceneRandom()*1.7}px;--o:${.18+sceneRandom()*.55}`;
+  byId("stars").append(star);
+}
+const walls = [[56,"#322838"],[43,"#282b40"],[30,"#392936"],[59,"#362637"],[35,"#322835"],[47,"#372744"],[59,"#272b3a"]];
+for (const [i,[height,wall]] of walls.entries()) {
+  const building = document.createElement("div");
+  building.className = i === 3 ? "building church" : "building";
+  building.style.cssText = `--h:${height}%;--wall:${wall}`;
+  building.innerHTML = '<div class="windows">' + '<i class="window"></i>'.repeat(i===3?2:4) + '</div>';
+  byId("architecture").append(building);
+}
+document.querySelectorAll(".wire").forEach(wire => {
+  for (let i=1; i<=11; i++) {
+    const bulb = document.createElement("i");
+    const x = i/12;
+    bulb.className = "bulb";
+    bulb.style.left = x*100 + "%";
+    bulb.style.top = (50 + 50*Math.sqrt(1-(2*x-1)**2)) + "%";
+    wire.append(bulb);
+  }
+});
+
+const lantern = `<svg class="lantern" viewBox="0 0 40 44" aria-hidden="true">
+  <path d="M16 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#f2b778" stroke-width="1.6"/>
+  <path d="M7 15 13 9h14l6 6-4 24H11Z" fill="currentColor" fill-opacity=".55" stroke="#ffca90" stroke-width="1.5"/>
+  <path d="M7 15h26m-20 0 3 24m11-24-3 24M10 40h20" stroke="#603127" stroke-width="2" fill="none"/>
+  <path d="m20 17 5 10-5 8-5-8Zm-10 2 4 8-2 6Zm20 0-4 8 2 6Z" fill="#fff0aa"/>
+  <path d="m20 23 2 4-2 4-2-4Z" fill="#fffdf0"/>
+</svg>`;
+function renderLight(item, animate) {
+  if (visible.has(item.id)) return;
+  const y = Number(item.pos_y);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "light";
+  button.classList.toggle("new",animate);
+  button.classList.toggle("owned",owned.has(item.id));
+  button.dataset.kind = item.tipo;
+  button.setAttribute("aria-label",(item.tipo === "farol" ? "Farol de " : "Velita de ") + item.autor);
+  button.setAttribute("aria-controls","card");
+  button.setAttribute("aria-expanded","false");
+  // El halo difumina la luz y cada llama tiene un ritmo y desfase propios.
+  button.style.left = Number(item.pos_x) + "%";
+  button.style.top = y + "%";
+  button.style.zIndex = String(Math.round(y));
+  button.style.setProperty("--wax",colors[item.color][1]);
+  button.style.setProperty("--size",.75+y*.003);
+  button.style.setProperty("--tempo",(.65+Math.random())+"s");
+  button.style.setProperty("--delay",(-Math.random()*2)+"s");
+  button.innerHTML = '<span class="light-art" aria-hidden="true"><i class="halo"></i><i class="flame"></i>' +
+    (item.tipo === "farol" ? lantern : '<i class="wax"></i>') + '</span>';
+  button.addEventListener("pointerenter",event => {
+    if (event.pointerType === "mouse" && !pinned) showCard(item,button);
+  });
+  button.addEventListener("pointerleave",scheduleHide);
+  button.addEventListener("click",event => {
+    if (pinned && selected?.button === button) { closeCard(); return; }
+    pinned = true;
+    showCard(item,button);
+    if (event.detail === 0) byId("close-card").focus();
+  });
+  visible.set(item.id,{item,button});
+  lights.prepend(button);
+}
+const recentFirst = (a,b) => b.created_at.localeCompare(a.created_at) || b.id.localeCompare(a.id);
+function prune(keep) {
+  for (const [id,{button}] of visible) {
+    if (keep.has(id)) continue;
+    if (selected?.button === button) closeCard();
+    button.remove();
+    visible.delete(id);
+  }
+}
+function receive(item,remote) {
+  duringSync?.set(item.id,item);
+  if (seen.has(item.id)) return;
+  seen.add(item.id);
+  if (pending.has(item.id)) markOwner(item.id);
+  renderLight(item,true);
+  if (visible.size > maxVisible) {
+    const recent = [...visible.values()].map(entry => entry.item).sort(recentFirst).slice(0,maxVisible);
+    prune(new Set(recent.map(row => row.id)));
+  }
+  if (total !== null) total++;
+  updateCount();
+  if (remote && !owned.has(item.id)) showToast("✨ Alguien acaba de encender una luz");
+  if (!syncTimer) syncTimer = setTimeout(() => { syncTimer = null; void sync(); },2000);
+}
+
+// El conteo exacto y las filas recientes provienen de la misma consulta.
+// Se combinan por UUID con los eventos recibidos durante la consulta.
+async function sync() {
+  if (duringSync) { syncAgain = true; return; }
+  duringSync = new Map();
+  try {
+    const {data,error,count} = await client.from("velitas").select("*",{count:"exact"})
+      .order("created_at",{ascending:false}).order("id",{ascending:false}).limit(maxVisible);
+    if (error) throw error;
+    const rows = new Map(data.map(item => [item.id,item]));
+    let extras = 0;
+    for (const item of duringSync.values()) {
+      if (rows.has(item.id)) continue;
+      if (data.length === maxVisible && recentFirst(item,data.at(-1)) >= 0) continue;
+      rows.set(item.id,item);
+      extras++;
+    }
+    const recent = [...rows.values()].sort(recentFirst).slice(0,maxVisible);
+    for (const item of recent) {
+      seen.add(item.id);
+      renderLight(item,false);
+    }
+    prune(new Set(recent.map(item => item.id)));
+    total = count + extras;
+    scene.dataset.ready = "true";
+    byId("setup-link").hidden = true;
+    byId("connection").textContent = subscribed ? "En vivo" : "Reconectando";
+    updateCount();
+  } catch {
+    byId("setup-link").hidden = false;
+    byId("connection").textContent = "No se pudo sincronizar";
+  } finally {
+    duringSync = null;
+    if (syncAgain) { syncAgain = false; void sync(); }
+  }
+}
+function positionCard() {
+  if (!selected) return;
+  const x = selected.button.offsetLeft;
+  const y = selected.button.offsetTop - selected.button.offsetHeight;
+  card.style.left = Math.max(9,Math.min(scene.clientWidth-card.offsetWidth-9,x-card.offsetWidth/2)) + "px";
+  card.style.top = Math.max(9,y-card.offsetHeight-4) + "px";
+}
+function showCard(item,button) {
+  clearTimeout(hideTimer);
+  selected?.button.setAttribute("aria-expanded","false");
+  selected = {item,button};
+  button.setAttribute("aria-expanded","true");
+  byId("card-author").textContent = item.autor;
+  const wish = item.es_publico ? item.mensaje : "Deseo reservado en el corazón";
+  byId("card-wish").textContent = wish || "";
+  const time = byId("card-time");
+  time.dateTime = item.created_at;
+  time.textContent = dateFormat.format(new Date(item.created_at));
+  const own = owned.has(item.id);
+  byId("owner").hidden = !own;
+  const share = byId("share");
+  share.hidden = !own;
+  const link = /^https?:$/.test(location.protocol) ? "\n\n" + location.href : "";
+  const message = "🕯️ Encendí una luz por el Día de las Velitas en Colombia.\n\n" +
+    (wish ? "«" + wish + "»\n" : "") + "— " + item.autor + link;
+  share.href = "https://wa.me/?text=" + encodeURIComponent(message);
+  card.hidden = false;
+  positionCard();
+}
+function closeCard(restoreFocus = false) {
+  clearTimeout(hideTimer);
+  const button = selected?.button;
+  button?.setAttribute("aria-expanded","false");
+  selected = null;
+  pinned = false;
+  card.hidden = true;
+  if (restoreFocus) button?.focus();
+}
+function scheduleHide() {
+  if (!pinned) hideTimer = setTimeout(() => { if (!pinned) closeCard(); },250);
+}
+card.addEventListener("pointerenter", () => clearTimeout(hideTimer));
+card.addEventListener("pointerleave", scheduleHide);
+byId("close-card").onclick = () => closeCard(true);
+scene.addEventListener("click",event => {
+  if (event.target.closest("button,.card,.connection") || scene.dataset.ready !== "true") return;
+  const bounds = scene.getBoundingClientRect();
+  const x = 100*(event.clientX-bounds.left-scene.clientLeft)/scene.clientWidth;
+  const y = 100*(event.clientY-bounds.top-scene.clientTop)/scene.clientHeight;
+  if (x < 5 || x > 95 || y < 12 || y > 88) { showToast("Elige un lugar dentro de la plaza."); return; }
+  openForm({x,y});
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !dialog.open && selected) closeCard(card.contains(document.activeElement));
+});
+window.addEventListener("resize",positionCard);
+for (const [value,[label,hex]] of Object.entries(colors)) {
+  const choice = document.createElement("label");
+  choice.className = "choice";
+  choice.innerHTML = `<input type="radio" name="color" value="${value}" ${value==="blanca"?"checked":""} aria-describedby="meaning"><span><i class="swatch" style="--swatch:${hex}"></i>${label}</span>`;
+  byId("colors").append(choice);
+}
+function updateForm() {
+  byId("meaning").textContent = colors[form.elements.color.value][2];
+  byId("remaining").textContent = form.elements.wish.value.length + " / 180";
+  byId("visibility-note").textContent = form.elements.visibility.value === "private" ?
+    "El texto se descarta. La tarjeta muestra tu firma y «Deseo reservado en el corazón»." : "Tu dedicatoria se puede leer al abrir la luz en esta plaza.";
+}
+form.addEventListener("input", () => { form.elements.wish.setCustomValidity(""); updateForm(); });
+const setup = byId("setup");
+const setupForm = byId("setup-form");
+function validConfig(url,key) {
+  try {
+    const project = new URL(url);
+    if (project.protocol !== "https:" || project.pathname !== "/" || project.username ||
+        project.password || project.search || project.hash) return false;
+    if (/^sb_publishable_[\w-]+$/.test(key)) return true;
+    const jwt = key.split(".");
+    return jwt.length === 3 && JSON.parse(atob(jwt[1].replace(/-/g,"+").replace(/_/g,"/"))).role === "anon";
+  } catch { return false; }
+}
+function openSetup() {
+  setupForm.elements.project.value = SUPABASE_URL || "";
+  setupForm.elements.key.value = SUPABASE_ANON_KEY || "";
+  setup.showModal();
+}
+byId("setup-link").onclick = openSetup;
+byId("close-setup").onclick = () => setup.close();
+setupForm.addEventListener("submit",event => {
+  event.preventDefault();
+  const url = setupForm.elements.project.value.trim();
+  const key = setupForm.elements.key.value.trim();
+  if (!validConfig(url,key)) {
+    byId("setup-status").textContent = "Introduce una URL HTTPS y una clave pública válida.";
+    return;
+  }
+  history.replaceState(null,"","#" + new URLSearchParams({supabase_url:url,supabase_anon_key:key}));
+  location.reload();
+});
+function openForm(point) {
+  closeCard();
+  if (scene.dataset.ready !== "true") { openSetup(); return; }
+  position = point || {x:6+Math.random()*88,y:65+Math.random()*22};
+  byId("placement").textContent = point ? "Tu luz se encenderá en el lugar que elegiste." :
+    "Tu luz se ubicará en la plaza al encenderla.";
+  byId("form-status").textContent = "";
+  updateForm();
+  dialog.showModal();
+}
+byId("open-form").onclick = () => openForm();
+byId("close-form").onclick = () => { if (!saving) dialog.close(); };
+dialog.addEventListener("cancel",event => { if (saving) event.preventDefault(); });
+form.addEventListener("submit",async event => {
+  event.preventDefault();
+  if (saving || !client) return;
+  const data = new FormData(form);
+  const wish = data.get("wish").trim();
+  if (!wish) {
+    form.elements.wish.setCustomValidity("Escribe tu deseo para encender la luz.");
+    form.elements.wish.reportValidity();
+    return;
+  }
+  const isPublic = data.get("visibility") === "public";
+  const payload = {
+    tipo:data.get("kind"), color:data.get("color"), autor:data.get("author").trim() || "Anónimo",
+    mensaje:isPublic ? wish : null, es_publico:isPublic,
+    pos_x:Number(position.x.toFixed(3)), pos_y:Number(position.y.toFixed(3))
+  };
+  const fingerprint = JSON.stringify(payload);
+  const id = attempt?.fingerprint === fingerprint ? attempt.id : crypto.randomUUID();
+  attempt = {id,fingerprint};
+  pending.add(id);
+  saving = true;
+  byId("submit-light").disabled = true;
+  byId("form-status").textContent = "Encendiendo tu luz…";
+  try {
+    let {data:item,error} = await client.from("velitas").insert({id,...payload}).select().single();
+    if (error?.code === "23505") {
+      ({data:item,error} = await client.from("velitas").select().eq("id",id).single());
+    }
+    if (error) throw error;
+    markOwner(id);
+    receive(item,false);
+    const button = visible.get(id)?.button;
+    attempt = null;
+    form.reset();
+    dialog.close();
+    if (button) {
+      pinned = true;
+      showCard(item,button);
+      byId("close-card").focus({preventScroll:true});
+    }
+    showToast("Tu luz ya está encendida.");
+  } catch {
+    byId("form-status").textContent = "No se pudo confirmar el encendido. Intenta nuevamente.";
+  } finally {
+    pending.delete(id);
+    saving = false;
+    byId("submit-light").disabled = false;
+  }
+});
+let audio;
+let audioEnabled = false;
+let audioPending = false;
+function makeAudio() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) throw new Error("Audio no disponible");
+  const context = new AudioContext();
+  const length = context.sampleRate * 5;
+  const buffer = context.createBuffer(1,length,context.sampleRate);
+  const samples = buffer.getChannelData(0);
+  const pink = new Float64Array(7);
+  let crackle = 0;
+  for (let i=0;i<length;i++) {
+    const noise = Math.random()*2-1;
+    pink[0] = .99886*pink[0] + noise*.0555179;
+    pink[1] = .99332*pink[1] + noise*.0750759;
+    pink[2] = .969*pink[2] + noise*.153852;
+    pink[3] = .8665*pink[3] + noise*.3104856;
+    pink[4] = .55*pink[4] + noise*.5329522;
+    pink[5] = -.7616*pink[5] - noise*.016898;
+    const breeze = (pink[0]+pink[1]+pink[2]+pink[3]+pink[4]+pink[5]+pink[6]+noise*.5362)*.075;
+    pink[6] = noise*.115926;
+    if (Math.random()<.00065) crackle = Math.random()*.72;
+    crackle *= .96;
+    samples[i] = (breeze + crackle*noise)*Math.min(1,i/650,(length-1-i)/650);
+  }
+  const source = context.createBufferSource();
+  const filter = context.createBiquadFilter();
+  const gain = context.createGain();
+  source.buffer = buffer;
+  source.loop = true;
+  filter.type = "lowpass";
+  filter.frequency.value = 2200;
+  gain.gain.value = 0;
+  source.connect(filter).connect(gain).connect(context.destination);
+  source.start();
+  return {context,gain};
+}
+byId("sound").onclick = async () => {
+  if (audioPending) return;
+  audioPending = true;
+  try {
+    audio ??= makeAudio();
+    if (!audioEnabled) await audio.context.resume();
+    audioEnabled = !audioEnabled;
+    audio.gain.gain.setTargetAtTime(audioEnabled ? .28 : 0,audio.context.currentTime,.09);
+    byId("sound").setAttribute("aria-pressed",String(audioEnabled));
+    byId("sound-waves").setAttribute("d",audioEnabled ? "M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" : "m17 10 4 4m0-4-4 4");
+  } catch { showToast("El sonido ambiental no está disponible en este navegador."); }
+  finally { audioPending = false; }
+};
+window.addEventListener("storage",event => {
+  if (event.key !== storageKey && event.key !== null) return;
+  owned = loadOwners();
+  for (const [id,{button}] of visible) button.classList.toggle("owned",owned.has(id));
+  if (selected) showCard(selected.item,selected.button);
+});
+
+async function connect() {
+  if (!validConfig(SUPABASE_URL,SUPABASE_ANON_KEY)) return;
+  byId("connection").textContent = "Conectando…";
+  try {
+    const {createClient} = await import("https://esm.sh/@supabase/supabase-js@2");
+    client = createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+      auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
+    });
+    client.channel("luces-de-la-plaza")
+      .on("postgres_changes",{event:"INSERT",schema:"public",table:"velitas"},({new:item}) => receive(item,true))
+      .subscribe(status => {
+        subscribed = status === "SUBSCRIBED";
+        if (subscribed) void sync();
+        else byId("connection").textContent = "Reconectando";
+      });
+    // La consulta inicial también funciona mientras se abre el WebSocket.
+    void sync();
+    setInterval(sync,30000);
+    window.addEventListener("online",sync);
+  } catch {
+    byId("connection").textContent = "No se pudo conectar";
+  }
+}
+updateForm();
+void connect();
+</script>
+</body>
+</html>
